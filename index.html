@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Savings Challenge"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>52-Week Savings Challenge</title>
+<style>
+:root{--navy:#071426;--panel:#11243a;--gold:#ffd45a;--gold2:#ff9f1c;--muted:#b8c4d4;--green:#39d39a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#06101f,#10243b);color:#f7f8fb;font:16px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:calc(14px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
+main{max-width:980px;margin:auto}.hero{text-align:center;padding:28px 18px;border:1px solid #f6d477;border-radius:24px;position:relative;overflow:hidden;background:radial-gradient(circle at 12% 0%,#fff0ad 0,#ffd75e 42%,#ff9d1b 100%);color:#261707;box-shadow:0 14px 38px #0006, inset 0 1px 0 #fff8}
+h1{margin:0;font-size:clamp(25px,5vw,42px)}.sub{margin:7px 0 0;font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:16px 0}.stat,.panel{background:linear-gradient(155deg,#142b45,#0e2035);border:1px solid #2d4968;border-radius:18px;padding:16px;box-shadow:0 8px 22px #0002}.stat small{display:block;color:var(--muted)}.stat strong{font-size:clamp(18px,3vw,26px);color:var(--gold);display:block;margin-top:4px;letter-spacing:-.5px}
+.progress{height:12px;background:#263b55;border-radius:20px;overflow:hidden;margin-top:9px}.bar{height:100%;width:0;background:linear-gradient(90deg,#ffad22,#ffe17a);transition:width .2s}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.btn{border:0;border-radius:14px;min-height:49px;padding:12px 17px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px #0002;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:var(--gold);color:#211706}.btn.secondary{background:#263d59;color:#fff;border:1px solid #45617f}.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;margin:16px 0}.tile{min-height:64px;border:1px solid #f6c84b;border-radius:12px;background:linear-gradient(145deg,#fff0a5,#ffc247 72%,#ffae27);color:#241805;font-size:clamp(12px,2vw,19px);font-weight:850;cursor:pointer;box-shadow:0 4px 0 #a66d16,0 6px 12px #0002;transition:transform .12s,filter .12s}.tile.selected{outline:3px solid #fff;outline-offset:2px;transform:translateY(-2px);filter:brightness(1.08)}.tile.done{background:linear-gradient(145deg,#8af0c2,#22b77e);border-color:#7af0bf;color:#062b1d;cursor:default;box-shadow:0 3px 0 #086143}.tile.done:after{content:" ✓";font-size:.85em}.tile:disabled{opacity:1}
+.panel h2{margin:0 0 10px;font-size:20px;letter-spacing:-.25px}.muted{color:var(--muted);font-size:14px}.savebox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.savebox input{width:150px;min-height:48px;padding:12px;border-radius:10px;border:1px solid #536b87;background:#071426;color:white;font-size:16px}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.month-label{font-size:18px;font-weight:850;color:var(--gold)}.cal-nav{display:flex;gap:8px}.cal-nav button{border:1px solid #45617f;background:#263d59;color:white;border-radius:10px;min-width:42px;min-height:40px;font-size:20px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal-dow{text-align:center;color:var(--muted);font-size:12px;font-weight:750;padding:5px 0}.day{min-height:66px;border:1px solid #38516d;border-radius:11px;background:#0a1a2d;color:#fff;padding:6px 4px;text-align:left;position:relative;cursor:pointer}.day.empty{visibility:hidden}.day.today{outline:2px solid var(--gold);outline-offset:1px}.day.selected{background:#59451b;border-color:var(--gold)}.day.has-entry{border-color:var(--green);background:#103a32}.day .num{font-weight:800;font-size:13px}.day .day-amount{display:block;font-size:10px;color:#a8f4d1;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.day .dot{position:absolute;right:6px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--green)}.calendar-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:12px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--green)}.week-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.week-chip{border:1px solid #38516d;border-radius:10px;padding:9px 10px;background:#0b1b2e;font-size:13px;display:flex;justify-content:space-between;gap:8px}.week-chip.done{border-color:#228e69}.week-chip.missed{border-color:#b65d52;background:#321f27}.week-chip.current{border-color:var(--gold)}.selected-day-info{margin-top:12px;padding:12px;border-radius:12px;background:#0a1a2d;color:var(--muted);font-size:14px}.date-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.date-row input{min-height:44px;padding:8px 10px;border:1px solid #536b87;border-radius:10px;background:#071426;color:#fff;font:inherit}.log{max-height:230px;overflow:auto}.entry{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #29405c}.entry:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:20px;z-index:5}.modal.show{display:grid}.dialog{max-width:430px;width:100%;padding:24px;border-radius:18px;background:#10233b;border:1px solid #e9bb3e;box-shadow:0 20px 70px #0009}.dialog h2{color:var(--gold);margin-top:0}
+@media(max-width:620px){.day{min-height:57px;padding:5px 3px}.day .day-amount{font-size:9px}.week-list{grid-template-columns:1fr}body{padding:calc(10px + env(safe-area-inset-top)) 10px calc(22px + env(safe-area-inset-bottom))}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tile{min-height:62px;font-size:17px;border-radius:13px}.stats{gap:7px}.stat{padding:11px}.controls .btn{flex:1 1 100%}.savebox{display:grid;grid-template-columns:1fr 1fr}.savebox #chosenText{grid-column:1/-1}.savebox input{width:100%;min-width:0}.savebox .btn{grid-column:1/-1;width:100%}}
+</style>
+</head>
+<body>
+<main>
+ <header class="hero"><h1>52-Week Savings Challenge</h1><p class="sub">Save • Tick • Achieve — save any two squares every week</p></header>
+ <section class="stats">
+  <div class="stat"><small>Total saved</small><strong id="total">₹0</strong></div>
+  <div class="stat"><small>Squares completed</small><strong id="count">0 / 104</strong></div>
+  <div class="stat"><small>Remaining</small><strong id="remaining">₹1,09,200</strong></div>
+ </section>
+ <div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Overall progress</b><span id="percent" class="muted">0%</span></div><div class="progress"><div class="bar" id="bar"></div></div><p class="muted" id="weekStatus">Week 1: 0 of 2 squares completed</p></div>
+ <div class="controls"><button class="btn" id="remindBtn">Enable weekly reminder</button><button class="btn secondary" id="exportBtn">Export savings record</button><button class="btn secondary" id="resetBtn">Reset challenge</button></div>
+ <section class="panel">
+  <h2>Choose your savings squares</h2><p class="muted">Complete two squares each week. Tap an available amount, confirm that you have saved it, and it will turn green permanently.</p>
+  <div class="grid" id="grid"></div>
+  <div class="savebox"><span id="chosenText" class="muted">No square selected</span><input id="amountInput" type="number" min="1" step="1" placeholder="Amount in ₹" aria-label="Amount saved"><button class="btn" id="saveBtn" disabled>Save & tick square</button></div><div class="date-row"><label for="depositDate" class="muted">Deposit date</label><input id="depositDate" type="date"></div>
+  <p class="muted" id="message" aria-live="polite"></p>
+ </section>
+ <section class="panel" style="margin-top:14px" id="calendarPanel">
+  <h2>Savings calendar</h2><p class="muted">Green dates show when you deposited money. Select any date to see its deposits. Weeks with fewer than two deposits are marked as missed after the week ends.</p>
+  <div class="calendar-head"><div class="month-label" id="monthLabel"></div><div class="cal-nav"><button id="prevMonth" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div></div>
+  <div class="calendar" id="calendar"></div>
+  <div class="calendar-legend"><span><i class="legend-dot"></i>Deposit recorded</span><span>🟡 Current date</span><span>🔴 Missed week</span></div>
+  <div class="selected-day-info" id="selectedDayInfo">Select a date to view your savings.</div>
+  <h2 style="margin-top:18px">Weekly check-in</h2><div class="muted" id="missedSummary"></div><div class="week-list" id="weekList"></div>
+ </section>
+ <section class="panel" style="margin-top:14px"><h2>Savings history</h2><div id="history" class="log muted">No savings recorded yet.</div></section>
+ <footer>Your progress stays on this iPhone in this browser. Export a backup regularly.</footer>
+</main>
+<div class="modal" id="reminderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="dialog"><h2 id="modalTitle">Your weekly savings check-in 💰</h2><p id="modalText">Time to save and tick two squares this week.</p><button class="btn" id="closeModal">Let's do it</button></div>
+</div>
+<script>
+(()=>{
+ const GOAL=109200,TOTAL=104,KEY='savingsChallenge2027_v1';
+ const $=id=>document.getElementById(id);
+ const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+ const parseLegacyDate=s=>{if(!s)return todayISO();if(/^\d{4}-\d\d-\d\d$/.test(s))return s;const m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);return m?`${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`:todayISO()};
+ let state=load(),selected=null,calendarMonth=new Date(),selectedDate=todayISO();
+ function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x)return {done:{},entries:[],startDate:new Date().toISOString(),lastReminder:null};x.entries=(x.entries||[]).map(e=>({...e,dateISO:e.dateISO||parseLegacyDate(e.date)}));return x}catch(e){return {done:{},entries:[],startDate:new Date().toISOString(),lastReminder:null}}}
+ function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+ function rupees(n){return '₹'+Number(n).toLocaleString('en-IN')}
+ function startISO(){return parseLegacyDate(new Date(state.startDate).toISOString().slice(0,10))}
+ function weekFor(iso){const a=new Date(startISO()+'T00:00:00'),b=new Date(iso+'T00:00:00');return Math.max(1,Math.min(52,Math.floor((b-a)/86400000/7)+1))}
+ function entriesForWeek(w){return state.entries.filter(e=>(e.week||weekFor(e.dateISO||parseLegacyDate(e.date)))===w)}
+ function render(){
+  const done=Object.keys(state.done).length,total=state.entries.reduce((s,e)=>s+Number(e.amount||0),0);
+  $('total').textContent=rupees(total);$('count').textContent=done+' / '+TOTAL;$('remaining').textContent=rupees(Math.max(0,GOAL-total));
+  const pct=Math.round(done/TOTAL*100);$('percent').textContent=pct+'%';$('bar').style.width=pct+'%';
+  const week=weekFor(todayISO()),thisWeek=entriesForWeek(week).length;
+  $('weekStatus').textContent='Week '+week+': '+Math.min(thisWeek,2)+' of 2 squares completed'+(thisWeek>2?' (extra progress!)':'');
+  $('grid').innerHTML='';
+  for(let i=1;i<=TOTAL;i++){const amount=i*20,b=document.createElement('button');b.className='tile'+(state.done[i]?' done':'')+(selected===i?' selected':'');b.textContent=amount.toLocaleString('en-IN');b.disabled=!!state.done[i];b.title=state.done[i]?'Already completed':'Save '+rupees(amount);b.addEventListener('click',()=>{selected=i;$('amountInput').value=amount;$('chosenText').textContent='Selected: '+rupees(amount);$('saveBtn').disabled=false;$('message').textContent='';renderGridSelection()});$('grid').appendChild(b)}
+  $('history').innerHTML='';if(!state.entries.length){$('history').textContent='No savings recorded yet.'}else{[...state.entries].reverse().forEach(e=>{const d=document.createElement('div');d.className='entry';const left=document.createElement('span');left.textContent=(e.dateISO||parseLegacyDate(e.date))+' · Square '+e.square;const right=document.createElement('b');right.textContent=rupees(e.amount);d.append(left,right);$('history').appendChild(d)})}
+  renderCalendar();renderWeeks();
+ }
+ function renderGridSelection(){[...$('grid').children].forEach((b,i)=>b.classList.toggle('selected',selected===i+1))}
+ $('saveBtn').addEventListener('click',()=>{
+  if(!selected||state.done[selected])return;
+  const expected=selected*20,actual=Number($('amountInput').value),depositDate=$('depositDate').value||todayISO();
+  if(actual!==expected){$('message').textContent='For this square, enter exactly '+rupees(expected)+'. Choose another square if you saved a different amount.';return}
+  if(depositDate>todayISO()){$('message').textContent='You cannot record a future deposit date.';return}
+  if(!confirm('Confirm that you saved '+rupees(actual)+' on '+depositDate+'?'))return;
+  const week=weekFor(depositDate),completedThisWeek=entriesForWeek(week).length;
+  if(completedThisWeek>=2){$('message').textContent='You have already recorded two squares for Week '+week+'.';return}
+  state.done[selected]=true;state.entries.push({square:selected,amount:actual,date:depositDate,dateISO:depositDate,week});persist();selected=null;$('amountInput').value='';$('chosenText').textContent='No square selected';$('saveBtn').disabled=true;$('message').textContent='Deposit recorded for '+depositDate+'. This square is now locked.';selectedDate=depositDate;calendarMonth=new Date(depositDate+'T00:00:00');render();
+ });
+ function renderCalendar(){
+  const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),offset=first.getDay();
+  $('monthLabel').textContent=first.toLocaleDateString('en-IN',{month:'long',year:'numeric'});const root=$('calendar');root.innerHTML='';['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(x=>{const e=document.createElement('div');e.className='cal-dow';e.textContent=x;root.appendChild(e)});
+  for(let i=0;i<offset;i++){const e=document.createElement('div');e.className='day empty';root.appendChild(e)}
+  for(let n=1;n<=days;n++){const iso=`${y}-${String(m+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`,list=state.entries.filter(e=>(e.dateISO||parseLegacyDate(e.date))===iso),b=document.createElement('button');b.className='day'+(iso===todayISO()?' today':'')+(iso===selectedDate?' selected':'')+(list.length?' has-entry':'');b.innerHTML='<span class="num">'+n+'</span>'+(list.length?'<span class="dot"></span><span class="day-amount">'+rupees(list.reduce((s,e)=>s+e.amount,0))+'</span>':'');b.addEventListener('click',()=>{selectedDate=iso;$('depositDate').value=iso;renderCalendar();showSelectedDay()});root.appendChild(b)}
+  showSelectedDay();
+ }
+ function showSelectedDay(){const list=state.entries.filter(e=>(e.dateISO||parseLegacyDate(e.date))===selectedDate);$('selectedDayInfo').textContent=list.length?selectedDate+': '+list.map(e=>rupees(e.amount)+' (Square '+e.square+')').join(' · '):selectedDate+': No deposit recorded.'}
+ function renderWeeks(){const current=weekFor(todayISO()),now=new Date(todayISO()+'T23:59:59'),start=new Date(startISO()+'T00:00:00'),elapsed=Math.floor((now-start)/86400000/7);let missed=0,done=0;$('weekList').innerHTML='';for(let w=1;w<=52;w++){const count=entriesForWeek(w).length,finished=w<=elapsed,cls=count>=2?'done':finished?'missed':w===current?'current':'';if(count>=2)done++;else if(finished)missed++;const e=document.createElement('div');e.className='week-chip '+cls;e.innerHTML='<span>Week '+w+'</span><b>'+(count>=2?'✓ Complete':finished?'Missed · '+count+'/2':w===current?count+'/2 saved':'Upcoming')+'</b>';$('weekList').appendChild(e)}$('missedSummary').textContent=missed+' missed week(s) · '+done+' completed week(s). A week is marked missed once its 7-day period has ended with fewer than two deposits.'}
+ $('prevMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);renderCalendar()};
+ $('depositDate').value=todayISO();$('depositDate').max=todayISO();
+ $('closeModal').onclick=()=>$('reminderModal').classList.remove('show');
+ function checkReminder(){const now=Date.now(),start=new Date(state.startDate).getTime(),week=Math.floor((now-start)/604800000)+1;if(week>52)return;const last=state.lastReminder?new Date(state.lastReminder).getTime():0;if(now-last>=604800000){$('modalText').textContent='Week '+week+' check-in: save and tick two squares this week. You have completed '+entriesForWeek(week).length+' so far.';$('reminderModal').classList.add('show');state.lastReminder=new Date().toISOString();persist();if('Notification'in window&&Notification.permission==='granted')new Notification('Savings challenge reminder',{body:'Time to save and tick two squares this week!'})}}
+ $('remindBtn').onclick=async()=>{if(!('Notification'in window)){alert('Browser notifications are not supported here. The reminder popup will appear when you open this page.');return}const p=await Notification.requestPermission();if(p==='granted')alert('Notifications enabled. Keep this page open to receive browser reminders. The weekly popup also appears when you open the page.');else alert('Notifications were not enabled. The weekly popup will still appear when you open this page.')};
+ $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='savings-challenge-backup.json';a.click();URL.revokeObjectURL(url)};
+ $('resetBtn').onclick=()=>{if(confirm('This will permanently clear all saved progress in this browser. Continue?')){localStorage.removeItem(KEY);state=load();selected=null;$('chosenText').textContent='No square selected';$('saveBtn').disabled=true;render()}};
+ render();checkReminder();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));setInterval(checkReminder,60000);
+})();
+</script>
+</body>
+</html>
